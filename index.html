@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101225">
+  <meta name="description" content="PyStudio Lite؛ محیط سبک اجرای پایتون در مرورگر با پشتیبانی از کار آفلاین پس از بارگذاری اولیه.">
+  <title>PyStudio Lite | آزمایشگاه پایتون</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="صفحه اصلی PyStudio Lite">
+        <span class="brand-mark"><span>Py</span></span>
+        <span class="brand-copy">
+          <strong>PyStudio <em>Lite</em></strong>
+          <small>آزمایشگاه کوچک پایتون</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span id="networkBadge" class="status-pill"><i class="status-dot"></i><span>در حال بررسی اتصال…</span></span>
+        <button id="themeBtn" class="icon-btn" type="button" title="تغییر پوسته" aria-label="تغییر پوسته">◐</button>
+      </div>
+    </header>
+
+    <section class="welcome-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> کدنویسی، اجرا، یادگیری</div>
+        <h1>ایده‌ات رو <span>اجرا کن.</span></h1>
+        <p>کدت رو بنویس، اجرا کن و نتیجه رو همین‌جا ببین. فارسی و انگلیسی هر دو پشتیبانی می‌شن.</p>
+      </div>
+      <div class="python-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-python">Py</div><span class="orbit-star star-a">✦</span><span class="orbit-star star-b">✧</span></div>
+    </section>
+
+    <main class="workspace">
+      <section class="editor-card panel">
+        <div class="panel-top editor-top">
+          <div class="panel-title-wrap">
+            <span class="panel-icon">⌘</span>
+            <div><h2>ویرایشگر کد</h2><small id="fileLabel">main.py · ذخیره خودکار در همین مرورگر</small></div>
+          </div>
+          <div class="editor-actions">
+            <button id="newBtn" class="mini-btn" type="button" title="کد تازه">＋ <span>جدید</span></button>
+            <button id="openBtn" class="mini-btn" type="button" title="باز کردن فایل Python">↥ <span>باز کردن</span></button>
+            <button id="downloadBtn" class="mini-btn" type="button" title="ذخیره فایل .py">↓ <span>دانلود</span></button>
+            <input id="fileInput" type="file" accept=".py,.txt,text/plain" hidden>
+          </div>
+        </div>
+
+        <div class="code-toolbar">
+          <div class="file-tab"><span class="py-file-icon">Py</span><span id="tabFileName">main.py</span><span class="tab-unsaved" id="unsavedDot" hidden>●</span></div>
+          <div class="code-tools">
+            <label class="font-control" for="fontSize"><span>Aa</span><input id="fontSize" type="range" min="12" max="20" value="15" aria-label="اندازه متن"></label>
+            <select id="snippetSelect" class="snippet-select" aria-label="نمونه کد">
+              <option value="">نمونه کد…</option>
+              <option value="hello">سلام دنیا</option>
+              <option value="input">ورودی فارسی</option>
+              <option value="loop">حلقه و شرط</option>
+              <option value="function">تابع</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="editor-frame">
+          <div id="lineNumbers" class="line-numbers" aria-hidden="true">1</div>
+          <div class="code-layer">
+            <pre id="highlight" class="highlight" aria-hidden="true"><code></code></pre>
+            <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-label="ویرایشگر کد پایتون" dir="ltr"></textarea>
+          </div>
+        </div>
+
+        <div class="editor-footer">
+          <span><i class="footer-dot"></i> Python · UTF-8</span>
+          <span id="cursorInfo">خط ۱، ستون ۱</span>
+        </div>
+      </section>
+
+      <section class="console-card panel">
+        <div class="panel-top console-top">
+          <div class="panel-title-wrap">
+            <span class="panel-icon terminal-icon">›_</span>
+            <div><h2>خروجی و ترمینال</h2><small id="runtimeStatus">برای شروع، موتور پایتون را بارگذاری کن.</small></div>
+          </div>
+          <button id="clearBtn" class="mini-btn" type="button" title="پاک کردن خروجی">⌫ <span>پاک کردن</span></button>
+        </div>
+
+        <div class="console-toolbar">
+          <div class="terminal-tabs"><span class="terminal-tab active"><i></i> خروجی</span><span class="terminal-context">محیط مرورگر</span></div>
+          <label class="timeout-control" for="timeoutSelect">مهلت اجرا
+            <select id="timeoutSelect" aria-label="مهلت اجرای کد">
+              <option value="5">۵ ثانیه</option>
+              <option value="10" selected>۱۰ ثانیه</option>
+              <option value="20">۲۰ ثانیه</option>
+              <option value="30">۳۰ ثانیه</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="consoleOutput" class="console-output" role="log" aria-live="polite" dir="auto"><div class="console-welcome"><span class="console-prompt">❯</span><div><strong>به PyStudio Lite خوش اومدی!</strong><p>برای اجرای اولین کدت، دکمه «اجرای کد» رو بزن.</p><p class="muted">بار اول برای دریافت موتور پایتون به اینترنت نیاز داری. بعد از آماده‌سازی، این سایت برای استفاده‌های بعدی آفلاین ذخیره می‌شه.</p></div></div></div>
+
+        <div class="console-bottom">
+          <span class="console-cursor">›</span>
+          <span id="consoleHint">خروجی برنامه اینجا نمایش داده می‌شود</span>
+          <span class="console-bottom-spacer"></span>
+          <span class="encoding-label">UTF-8</span>
+        </div>
+      </section>
+    </main>
+
+    <section class="action-bar">
+      <div class="run-actions">
+        <button id="runBtn" class="run-btn" type="button"><span class="play-triangle">▶</span><span>اجرای کد</span><kbd>F5</kbd></button>
+        <button id="loadBtn" class="load-btn" type="button"><span class="load-icon">↓</span><span id="loadBtnText">آماده‌سازی پایتون برای اجرا</span></button>
+        <label class="autorun-label"><input id="autoRun" type="checkbox"><span class="custom-check"></span> اجرای خودکار <span class="tiny-info" title="با هر تغییر، بعد از مکث کوتاه کد دوباره اجرا می‌شود؛ برای کدهای دارای ورودی یا کارهای تکراری خاموش نگهش دار.">ⓘ</span></label>
+      </div>
+      <div class="run-meta"><span class="keyboard-tip"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> اجرا</span><span id="runTime">آماده</span></div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card"><span class="info-icon purple">⌁</span><div><strong>ذخیره خودکار</strong><p>کدت در حافظه همین مرورگر نگه داشته می‌شود.</p></div></article>
+      <article class="info-card"><span class="info-icon blue">◉</span><div><strong>آفلاین بعد از بار اول</strong><p>موتور پایتون و فایل‌های سایت در مرورگر ذخیره می‌شوند.</p></div></article>
+      <article class="info-card"><span class="info-icon green">文</span><div><strong>پشتیبانی از فارسی</strong><p>متن فارسی در کد، ورودی و خروجی قابل استفاده است.</p></div></article>
+    </section>
+
+    <footer class="site-footer"><span>ساخته‌شده برای تمرین و یادگیری پایتون</span><span>PyStudio Lite <b>·</b> نسخه 1.0</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
